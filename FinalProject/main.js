@@ -10,7 +10,7 @@
 
   <meta
     name="description"
-    content="Explore temperature anomalies across eight countries from 1961 to 2024, comparing long-term patterns with year-to-year changes."
+    content="Explore temperature anomalies across eight countries from 1961 to 2024 and compare long-term patterns with year-to-year changes."
   >
 
   <title>Uneven Warming — Final Project</title>
@@ -28,9 +28,8 @@
     }
 
     .reading-guide {
-      margin: 22px 0;
       padding-left: 24px;
-      color: var(--muted);
+      color: var(--muted, #686174);
     }
 
     .reading-guide li {
@@ -38,9 +37,10 @@
     }
 
     .reading-guide strong {
-      color: var(--text);
+      color: var(--text, #292339);
     }
 
+    section,
     .chart-card {
       scroll-margin-top: 24px;
     }
@@ -50,24 +50,43 @@
       line-height: 1.8;
     }
 
+    .video-wrapper {
+      width: 100%;
+      max-width: 900px;
+      margin-top: 24px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--border, #e7dfed);
+      border-radius: 14px;
+      background: #15121b;
+    }
+
+    .video-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     .demo-link {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 16px;
       padding: 12px 20px;
       border-radius: 10px;
-      background: var(--purple);
+      background: var(--purple, #7541a6);
       color: #ffffff;
       font-weight: 600;
       text-decoration: none;
     }
 
     .demo-link:hover {
-      background: var(--purple-dark);
+      background: var(--purple-dark, #60338b);
       color: #ffffff;
     }
 
     @media print {
-      .page-navigation {
+      .page-navigation,
+      .video-wrapper {
         display: none;
       }
 
@@ -125,7 +144,7 @@
       </p>
 
       <p>
-        These records provide a way to compare long-term warming,
+        These records allow comparisons of long-term warming,
         but a similar long-term direction does not guarantee
         similar annual fluctuations. Therefore, the project
         separates two questions: how do longer-term patterns
@@ -133,41 +152,41 @@
       </p>
 
       <p>
-        The visualization is intended for readers who want to
-        explore these distinctions without calculating statistics
-        or working directly with the source spreadsheet.
+        The project is intended for readers who want to explore
+        these distinctions without calculating statistics or
+        working directly with the source spreadsheet.
       </p>
 
       <ol class="reading-guide">
         <li>
           <strong>Start with the overall pattern.</strong>
-          Compare the selected-country average with the
-          individual country panels.
+          Compare the selected-country average with individual
+          country panels.
         </li>
 
         <li>
           <strong>Compare longer periods.</strong>
-          Use the decade heatmap and paired period averages
-          to examine differences across time.
+          Examine decade averages and the earlier-versus-recent
+          period comparison.
         </li>
 
         <li>
           <strong>Investigate association.</strong>
-          In the correlation matrix, switch between annual
-          anomalies and year-to-year changes.
+          Switch between annual anomalies and year-to-year
+          changes in the correlation matrix.
         </li>
 
         <li>
           <strong>Explore individual years.</strong>
-          Play or manually move the timeline to inspect
-          annual anomalies and country rankings.
+          Play or manually move the timeline to inspect annual
+          anomalies and rankings.
         </li>
       </ol>
 
       <p class="method-note">
-        Key distinction: two countries can share a long-term
-        upward pattern without experiencing the same annual
-        increases and decreases.
+        Two countries can share a long-term upward pattern
+        without experiencing the same annual increases
+        and decreases.
       </p>
     </section>
 
@@ -179,8 +198,7 @@
       <p>
         The first four views provide context. Views five and six
         let you change the period, comparison measure, or year.
-        Controls apply to their own view; they do not filter
-        every chart on the page.
+        Each control applies only to its own view.
       </p>
 
       <p id="loading-status" role="status" aria-live="polite">
@@ -189,8 +207,8 @@
 
       <noscript>
         <p>
-          JavaScript is required to load the dataset and
-          display the visualizations.
+          Enable JavaScript to load the data and display
+          the visualizations.
         </p>
       </noscript>
 
@@ -201,8 +219,8 @@
 
             <p>
               Follow the unweighted annual mean anomaly of
-              the same eight countries. This summarizes the
-              selected records, not the world as a whole.
+              the same eight countries. This is a summary
+              of selected records, not a global average.
             </p>
           </figcaption>
 
@@ -219,7 +237,7 @@
             <p>
               Compare country panels using identical axes.
               Annual observations show short-term variation;
-              trailing 10-year averages provide a longer-term view.
+              trailing 10-year averages show longer-term patterns.
             </p>
           </figcaption>
 
@@ -231,9 +249,9 @@
             <h3>3. Temperature Change by Decade</h3>
 
             <p>
-              Compare mean anomalies across countries and periods.
-              The first period covers 1961–1969 and the last covers
-              2020–2024; both are partial decades.
+              Compare period means across countries.
+              The first and last periods cover 1961–1969
+              and 2020–2024, respectively.
             </p>
           </figcaption>
 
@@ -259,9 +277,9 @@
             <h3>5. Do Countries Change Together?</h3>
 
             <p>
-              Change the time period and switch between annual
-              anomalies and year-to-year changes. Observe whether
-              the strength or direction of relationships changes.
+              Change the period and switch between annual
+              anomalies and year-to-year changes to investigate
+              how the relationships depend on the comparison.
             </p>
           </figcaption>
 
@@ -274,8 +292,8 @@
 
             <p>
               Play, pause, reset, or select a year to compare
-              annual anomalies and country rankings. The
-              temperature scale remains fixed across years.
+              annual anomalies and rankings on a fixed
+              temperature scale.
             </p>
           </figcaption>
 
@@ -347,155 +365,160 @@
       </dl>
 
       <p class="method-note">
-        An anomaly measures a difference from a historical
-        baseline, not an absolute temperature. A higher anomaly
-        does not necessarily mean a country has a higher absolute
+        An anomaly is a difference from a historical baseline,
+        not an absolute temperature. A higher anomaly does
+        not necessarily mean a country has a higher absolute
         temperature than another country.
       </p>
 
       <h3>Preparation and aggregation</h3>
 
       <p>
-        The original CSV stores years in separate columns.
-        The JavaScript converts these columns into numeric annual
-        observations for each selected country. Validation requires
-        complete observations for the eight selected records.
+        The CSV stores years in separate columns. JavaScript
+        converts them into numeric annual observations for
+        each selected country. Validation requires complete
+        observations for the eight selected records.
         Missing values are not replaced with zero.
       </p>
 
       <p>
-        The annual summary gives each selected country equal weight.
-        Country size and population do not determine its contribution.
-        Trailing 10-year averages require a complete window and begin
-        in 1970. Period comparisons use 1961–1980 and 2005–2024,
-        with 20 observations per country in each period.
+        The annual summary gives each country equal weight.
+        Country size and population do not determine its
+        contribution. Trailing 10-year averages include the
+        displayed year and the preceding nine years, beginning
+        in 1970. Period comparisons use two 20-year periods:
+        1961–1980 and 2005–2024.
       </p>
 
       <h3>Correlation analysis</h3>
 
       <p>
         Pearson correlation describes linear association.
-        In annual-anomaly mode, it compares temperature anomalies
-        across the chosen period. In year-to-year-change mode,
-        it compares differences between consecutive annual values
-        within the selected period.
+        Annual-anomaly mode compares the observed anomaly
+        levels across the selected period. Year-to-year-change
+        mode compares differences between consecutive values
+        within that period.
       </p>
 
       <p>
-        Correlations of anomaly levels may reflect shared time
-        trends. Comparing annual changes addresses a different
-        question about shorter-term variation, but does not remove
-        every source of dependence. Correlation does not establish
-        causation, equal warming rates, or statistical significance.
+        A 64-year interval provides 64 anomaly observations
+        but 63 consecutive-year changes. The controls require
+        a period of at least 10 years. Invalid entries leave
+        the last valid matrix visible with an explanatory message.
+      </p>
+
+      <p class="method-note">
+        Correlations of anomaly levels can reflect shared time
+        trends. Annual differences address shorter-term variation
+        but do not remove every source of dependence.
+        Correlation does not establish causation or equal warming
+        rates. No statistical significance claims are made.
       </p>
 
       <h3>Scope and limitations</h3>
 
       <p>
-        These eight countries illustrate different geographic settings
-        but are not a representative sample of the world. Their
-        unweighted mean is not a global temperature estimate.
-        Results describe this selection and the chosen time period.
+        The eight countries illustrate different geographic
+        settings but are not a representative world sample.
+        Their unweighted mean is not a global temperature
+        estimate. Results depend on the selected countries,
+        time window, and measure.
       </p>
 
       <p>
-        Short intervals can emphasize temporary fluctuations.
-        Averaging can conceal individual years, while rankings
-        can draw attention away from the size of differences.
-        Readers should compare annual records, period summaries,
-        and correlation views before drawing conclusions.
+        Short periods can emphasize temporary fluctuations.
+        Averaging can conceal individual years, and rankings
+        can distract from the magnitude of differences.
+        Compare the annual records, period summaries, and
+        correlation views before drawing conclusions.
       </p>
     </section>
 
     <section aria-labelledby="design-heading">
       <h2 id="design-heading">Design Decisions</h2>
 
-      <h3>Separate panels with shared axes</h3>
+      <h3>Country panels with shared axes</h3>
 
       <p>
-        The country comparison uses separate panels rather than
-        placing eight overlapping lines in one chart. Identical
-        axes preserve comparability while making individual records
-        easier to follow. Annual observations and trailing averages
-        provide complementary views of variation and longer-term
-        patterns.
+        Separate panels reduce the overlap produced by eight
+        lines in one chart. Identical axes support comparison,
+        while annual observations and trailing averages separate
+        short-term variation from longer-term patterns.
       </p>
 
-      <h3>Different views for different questions</h3>
+      <h3>Encodings matched to the question</h3>
 
       <p>
-        Lines show change over time. The heatmap provides a compact
-        comparison across countries and periods. Paired dots place
-        earlier and recent averages on one quantitative scale.
-        The correlation matrix summarizes pairwise relationships
-        without requiring many separate scatterplots.
+        Lines show change over time. The heatmap provides a
+        compact country-by-period comparison. Paired dots place
+        earlier and recent means on one quantitative scale.
+        The matrix summarizes pairwise correlations without
+        requiring many separate scatterplots.
       </p>
 
-      <h3>Interactions with a specific purpose</h3>
+      <h3>Purposeful interactions</h3>
 
       <p>
-        The correlation controls allow readers to explore how results
-        depend on the time window and measure being compared.
-        Switching from annual anomalies to annual changes is central
-        to the research question rather than a decorative interaction.
+        The correlation controls let readers investigate how
+        results depend on the period and comparison measure.
+        Switching to annual changes addresses a different
+        question from comparing anomaly levels.
       </p>
 
       <p>
-        The timeline supports animation and manual year selection.
-        Pause and reset controls help readers inspect particular
-        years and return to the beginning. Keeping the temperature
-        scale fixed makes changes in bar length comparable
-        across years.
+        Timeline playback shows changing annual comparisons.
+        Manual year selection and pause allow closer inspection.
+        A fixed temperature scale preserves comparability
+        across years, and Reset returns to the beginning.
       </p>
 
-      <h3>Color, labeling, and layout</h3>
+      <h3>Color, labels, and layout</h3>
 
       <p>
-        A restrained purple palette organizes the page, while legends
-        explain quantitative color encodings within charts.
-        Labels retain units and identify the historical baseline.
-        Full-width chart cards provide room for annotations and
-        avoid uneven gaps between charts of different heights.
+        A restrained purple palette organizes the page.
+        Legends explain chart colors, and labels identify
+        units and the historical baseline. Full-width cards
+        leave room for charts and explanatory annotations.
       </p>
 
       <h3>Alternatives and tradeoffs</h3>
 
       <p>
-        A map would emphasize geography, but make detailed comparison
-        of time series harder. A single multi-line chart would be
-        compact, but create overlap. Separate panels require more
-        scrolling while preserving a clearer view of each record.
-        The six views therefore move from broad context to more
-        focused comparisons.
+        A map would emphasize geography but make detailed
+        temporal comparison harder. A multi-line chart would
+        use less space but create more overlap. Separate
+        panels require more scrolling while keeping individual
+        records easier to follow.
       </p>
     </section>
 
     <section aria-labelledby="development-heading">
-      <h2 id="development-heading">Development and Challenges</h2>
+      <h2 id="development-heading">
+        Development and Challenges
+      </h2>
 
       <p>
         This project extends the Project 3 Temperature Change
-        Explorer into a more focused comparison of long-term
-        patterns and annual variation. The implementation uses
-        D3, a static CSV file, and a webpage hosted through
-        GitHub Pages.
+        Explorer into a focused comparison of long-term
+        patterns and annual variation. It uses D3, a static
+        CSV file, and GitHub Pages.
       </p>
 
       <p>
-        The design evolved from overlapping country lines toward
-        separate panels with shared axes. The correlation matrix
-        adds a distinction between annual anomaly levels and
-        year-to-year changes, while the timeline provides a
-        year-by-year comparison.
+        The design evolved from overlapping country lines
+        toward separate panels with shared axes. The
+        correlation matrix distinguishes anomaly levels
+        from annual changes, while the timeline supports
+        year-by-year comparisons.
       </p>
 
       <p>
-        A central design challenge is explaining that long-term
+        A central challenge is explaining that long-term
         warming, annual variability, and correlation answer
-        different questions. The page addresses this through
-        a reading guide, chart captions, and methodological notes.
-        The views remain independently controlled; they are not
-        synchronized through a shared time selection.
+        different questions. Reading guidance, captions,
+        and methodological notes explain these distinctions.
+        Each interactive view has its own controls; the
+        views are not synchronized.
       </p>
     </section>
 
@@ -503,23 +526,22 @@
       <h2 id="takeaway-heading">Main Takeaway</h2>
 
       <p class="takeaway">
-        A shared long-term warming pattern does not mean
-        that countries experience identical annual changes.
+        Shared long-term warming does not mean identical
+        annual changes.
       </p>
 
       <p>
-        The shared-scale country panels make differences in
-        the records visible. Switching between anomaly levels
-        and year-to-year changes lets readers investigate
-        whether apparent similarity depends on the question
-        being asked. The timeline adds another perspective
-        by showing how annual comparisons change over time.
+        The country panels reveal differences on shared
+        scales. The correlation controls allow readers
+        to investigate whether apparent similarity changes
+        with the time window or measure. The timeline
+        provides a complementary view of individual years.
       </p>
 
       <p>
-        Interpret each result in the context of its measure,
-        time window, and selected countries. No single average,
-        ranking, or correlation captures the entire record.
+        No single average, ranking, or correlation captures
+        the entire record. Interpret each result in the
+        context of its measure, period, and selected countries.
       </p>
     </section>
 
@@ -527,19 +549,31 @@
       <h2 id="demo-heading">Project Demo</h2>
 
       <p>
-        Watch the demonstration of Uneven Warming, including
-        the country comparisons, interactive correlation
-        matrix, and annual timeline.
+        Watch the demonstration of the country comparisons,
+        correlation matrix, and interactive timeline.
       </p>
 
-      <a
-        class="demo-link"
-        href="https://youtu.be/1YgZ_ShKHPA"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Watch the project demo on YouTube →
-      </a>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/1YgZ_ShKHPA"
+          title="Uneven Warming — Project Demonstration"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <p>
+        <a
+          class="demo-link"
+          href="https://youtu.be/1YgZ_ShKHPA"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Watch on YouTube →
+        </a>
+      </p>
     </section>
 
     <footer>
@@ -557,8 +591,8 @@
 
       <p>
         The visualizations describe temperature anomalies
-        and statistical associations. They do not establish
-        the causes of country differences.
+        and statistical associations, not the causes of
+        country differences.
       </p>
 
       <p>
