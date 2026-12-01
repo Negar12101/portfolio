@@ -10,73 +10,254 @@
 
   <meta
     name="description"
-    content="An initial interactive prototype exploring temperature anomalies and country correlations from 1961 to 2024."
+    content="Explore temperature anomalies across eight countries from 1961 to 2024, comparing long-term patterns with year-to-year changes."
   >
 
-  <title>Uneven Warming — Initial Prototype</title>
+  <title>Uneven Warming — Final Project</title>
 
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./main.js"></script>
+
+  <style>
+    .page-navigation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 24px;
+      font-size: 0.9rem;
+    }
+
+    .reading-guide {
+      margin: 22px 0;
+      padding-left: 24px;
+      color: var(--muted);
+    }
+
+    .reading-guide li {
+      margin-bottom: 10px;
+    }
+
+    .reading-guide strong {
+      color: var(--text);
+    }
+
+    .chart-card {
+      scroll-margin-top: 24px;
+    }
+
+    .takeaway {
+      font-size: 1.15rem;
+      line-height: 1.8;
+    }
+
+    @media print {
+      .page-navigation {
+        display: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
   <main>
     <header>
       <p class="eyebrow">
-        DSC 209R · Final Project Initial Prototype
+        DSC 209R · Final Project
       </p>
 
       <h1>Uneven Warming</h1>
 
       <p class="subtitle">
-        Countries share a warming trend—but do their temperatures
-        change together from year to year?
+        If countries share a warming trend, do their temperatures
+        also change together from year to year?
       </p>
 
       <p class="author">
-        Negar Ashktorab · Individual project · Instructor approved
+        Negar Ashktorab · Individual project
       </p>
 
-      <p>
-        <a href="https://github.com/negar12101/portfolio">
-          Public GitHub Repository
+      <nav class="page-navigation" aria-label="Page navigation">
+        <a href="#visualizations-heading">Explore the charts</a>
+        <a href="#dataset-heading">Data and methods</a>
+        <a href="#design-heading">Design decisions</a>
+        <a href="#takeaway-heading">Main takeaway</a>
+        <a
+          href="https://github.com/negar12101/portfolio/tree/main/FinalProject"
+        >
+          Source code
         </a>
-        ·
-        <a href="https://github.com/negar12101/portfolio/tree/main/FinalProject">
-          Project Source Code
-        </a>
-      </p>
+      </nav>
     </header>
 
     <section aria-labelledby="overview-heading">
-      <h2 id="overview-heading">About This Prototype</h2>
+      <h2 id="overview-heading">
+        One long-term pattern, different annual experiences
+      </h2>
 
       <p>
-        This project extends my Project 3 Temperature Change Explorer
-        into an interactive explanation of temperature change across
-        eight selected countries.
+        A summary line can reveal a broad trend while hiding
+        differences between countries. This project examines
+        temperature anomalies across eight selected countries
+        from 1961 to 2024.
       </p>
 
       <p>
-        The central question is how long-term patterns differ and
-        whether countries experience similar year-to-year changes.
-        The data cover 1961–2024 and measure temperature anomalies
-        relative to the 1951–1980 baseline.
+        It separates two questions: how do long-term temperature
+        patterns differ, and how closely do annual changes move
+        together? These questions are related, but they are not
+        interchangeable.
       </p>
 
       <p>
-        Begin with the annual summary, then compare individual
-        countries and period averages. In the correlation matrix,
-        switch between annual anomalies and year-to-year changes
-        to explore two different forms of association.
+        The visualization is intended for readers who want to
+        explore these distinctions without calculating statistics
+        or working directly with the source spreadsheet.
       </p>
 
-      <p>
-        Finally, play the timeline or select a year to compare annual
-        country rankings. This is an initial prototype; the final
-        version will develop the narrative and connections between
-        these views.
+      <ol class="reading-guide">
+        <li>
+          <strong>Start with the overall pattern.</strong>
+          Compare the selected-country average with the
+          individual country panels.
+        </li>
+
+        <li>
+          <strong>Compare longer periods.</strong>
+          Use the decade heatmap and paired period averages
+          to examine changes across time.
+        </li>
+
+        <li>
+          <strong>Investigate association.</strong>
+          In the correlation matrix, switch between annual
+          anomalies and year-to-year changes.
+        </li>
+
+        <li>
+          <strong>Explore individual years.</strong>
+          Play or manually move the timeline to inspect
+          annual anomalies and rankings.
+        </li>
+      </ol>
+
+      <p class="method-note">
+        Key distinction: two countries can share a long-term
+        upward pattern without experiencing the same annual
+        increases and decreases.
       </p>
+    </section>
+
+    <section aria-labelledby="visualizations-heading">
+      <h2 id="visualizations-heading">
+        Explore the Temperature Patterns
+      </h2>
+
+      <p>
+        The first four views provide context. Views five and six
+        let you change the period, comparison measure, or year.
+        Controls apply to their own view; they do not filter
+        every chart on the page.
+      </p>
+
+      <p id="loading-status" role="status" aria-live="polite">
+        Loading temperature data…
+      </p>
+
+      <noscript>
+        <p>
+          JavaScript is required to load the dataset and
+          display the visualizations.
+        </p>
+      </noscript>
+
+      <div class="chart-grid">
+        <figure class="chart-card" id="view-overall">
+          <figcaption>
+            <h3>1. A Shared Pattern Across Selected Countries</h3>
+
+            <p>
+              Follow the unweighted annual mean anomaly of the
+              same eight countries. This summarizes the selected
+              records, not the world as a whole.
+            </p>
+          </figcaption>
+
+          <div id="chart-trend" class="chart"></div>
+        </figure>
+
+        <figure
+          class="chart-card country-comparison-card"
+          id="view-countries"
+        >
+          <figcaption>
+            <h3>2. Eight Countries, One Shared Scale</h3>
+
+            <p>
+              Compare country panels using identical axes.
+              Annual observations show short-term variation;
+              trailing 10-year averages provide a longer-term view.
+            </p>
+          </figcaption>
+
+          <div id="chart-countries" class="chart"></div>
+        </figure>
+
+        <figure class="chart-card" id="view-decades">
+          <figcaption>
+            <h3>3. Temperature Change by Decade</h3>
+
+            <p>
+              Compare mean anomalies across countries and periods.
+              The first period covers 1961–1969 and the last covers
+              2020–2024; both are partial decades.
+            </p>
+          </figcaption>
+
+          <div id="chart-heatmap" class="chart"></div>
+        </figure>
+
+        <figure class="chart-card" id="view-periods">
+          <figcaption>
+            <h3>4. Earlier and Recent Periods</h3>
+
+            <p>
+              Compare mean anomalies in 1961–1980 and 2005–2024.
+              Both periods contain 20 years and retain the original
+              1951–1980 anomaly baseline.
+            </p>
+          </figcaption>
+
+          <div id="chart-periods" class="chart"></div>
+        </figure>
+
+        <figure class="chart-card" id="view-correlation">
+          <figcaption>
+            <h3>5. Do Countries Change Together?</h3>
+
+            <p>
+              Change the time period and switch between annual
+              anomalies and year-to-year changes. Observe whether
+              the strength or direction of the relationships changes.
+            </p>
+          </figcaption>
+
+          <div id="chart-distribution" class="chart"></div>
+        </figure>
+
+        <figure class="chart-card" id="view-timeline">
+          <figcaption>
+            <h3>6. Warming Through Time</h3>
+
+            <p>
+              Play, pause, reset, or select a year to compare annual
+              anomalies and country rankings. The temperature scale
+              remains fixed across years.
+            </p>
+          </figcaption>
+
+          <div id="chart-rates" class="chart"></div>
+        </figure>
+      </div>
     </section>
 
     <section aria-labelledby="dataset-heading">
@@ -85,14 +266,17 @@
       <dl class="dataset-details">
         <div>
           <dt>Source</dt>
-          <dd>IMF Climate Change Indicators Dashboard</dd>
+          <dd>
+            IMF Climate Change Indicators Dashboard,
+            using FAOSTAT data
+          </dd>
         </div>
 
         <div>
           <dt>Measure</dt>
           <dd>
-            Annual surface temperature change relative to
-            the 1951–1980 baseline
+            Annual surface temperature anomaly relative
+            to the 1951–1980 baseline
           </dd>
         </div>
 
@@ -107,7 +291,7 @@
         </div>
 
         <div>
-          <dt>Source file dimensions</dt>
+          <dt>Original file dimensions</dt>
           <dd>231 rows and 74 columns</dd>
         </div>
 
@@ -122,8 +306,8 @@
         <div>
           <dt>Dataset</dt>
           <dd>
-            <a href="./data/climate_temperature.csv">
-              Download the CSV dataset
+            <a href="./data/climate_temperature.csv" download>
+              Download the supplied CSV
             </a>
           </dd>
         </div>
@@ -139,200 +323,204 @@
       </dl>
 
       <p class="method-note">
-        A temperature anomaly is a difference from a historical
-        baseline, not an absolute temperature. These eight countries
-        illustrate different geographic settings but are not a
-        representative sample of the world. Their unweighted mean
-        is not a global temperature estimate.
+        An anomaly measures a difference from a historical
+        baseline, not an absolute temperature. A higher anomaly
+        does not necessarily mean a country has a higher absolute
+        temperature than another country.
       </p>
 
-      <p class="method-note">
-        Data validation requires complete observations for the selected
-        countries. Missing values are not replaced with zero.
-        Period comparisons use 1961–1980 and 2005–2024, with
-        20 observations in each period. Trailing 10-year averages
-        require a complete window and begin in 1970.
+      <h3>Preparation and aggregation</h3>
+
+      <p>
+        The original CSV stores years in separate columns.
+        The JavaScript converts these columns into numeric annual
+        observations for each selected country. Validation requires
+        complete observations for the eight selected records.
+        Missing values are not replaced with zero.
       </p>
 
-      <p class="method-note">
-        Pearson correlation describes linear association, not causation
-        or equal warming rates. Correlations of annual anomaly levels
-        may reflect shared time trends. Comparing year-to-year changes
-        provides a complementary view of annual variation, but does not
-        remove every source of dependence. No statistical significance
-        claims are made.
+      <p>
+        The annual summary gives each selected country equal weight.
+        Country size and population do not determine its contribution.
+        Trailing 10-year averages require a complete window and begin
+        in 1970. Period comparisons use 1961–1980 and 2005–2024,
+        with 20 observations per country in each period.
+      </p>
+
+      <h3>Correlation analysis</h3>
+
+      <p>
+        Pearson correlation describes linear association.
+        In annual-anomaly mode, it compares temperature anomalies
+        across the chosen period. In year-to-year-change mode,
+        it compares differences between consecutive annual values.
+      </p>
+
+      <p>
+        Correlations of anomaly levels may reflect shared time
+        trends. Comparing annual changes addresses a different
+        question about shorter-term variation, but does not remove
+        every source of dependence. Correlation does not establish
+        causation, equal warming rates, or statistical significance.
+      </p>
+
+      <h3>Scope and limitations</h3>
+
+      <p>
+        These eight countries illustrate different geographic settings
+        but are not a representative sample of the world. Their
+        unweighted mean is not a global temperature estimate.
+        Results describe this selection and the chosen time period.
+      </p>
+
+      <p>
+        Short intervals can emphasize temporary fluctuations.
+        Averaging can conceal individual years, while rankings can
+        draw attention away from the size of differences. Readers
+        should compare the annual records, period summaries, and
+        correlation views before drawing conclusions.
       </p>
     </section>
 
-    <section aria-labelledby="visualizations-heading">
-      <h2 id="visualizations-heading">
-        Explore the Temperature Patterns
-      </h2>
+    <section aria-labelledby="design-heading">
+      <h2 id="design-heading">Design Decisions</h2>
+
+      <h3>Separate panels with shared axes</h3>
 
       <p>
-        The six views move from overall patterns to country comparisons
-        and statistical relationships. Use the controls in views five
-        and six to explore the data.
+        The country comparison uses separate panels rather than
+        placing eight overlapping lines in one chart. Identical axes
+        preserve comparability while making individual records easier
+        to follow. Annual observations and trailing averages provide
+        complementary views of variation and longer-term patterns.
       </p>
 
-      <p id="loading-status" role="status" aria-live="polite">
-        Loading temperature data…
-      </p>
-
-      <noscript>
-        <p>
-          JavaScript is required to load the dataset and draw the charts.
-        </p>
-      </noscript>
-
-      <div class="chart-grid">
-        <figure class="chart-card">
-          <figcaption>
-            <h3>1. A Shared Pattern Across Selected Countries</h3>
-            <p>
-              Follow the unweighted annual mean anomaly of the
-              same eight countries.
-            </p>
-          </figcaption>
-
-          <div id="chart-trend" class="chart"></div>
-        </figure>
-
-        <figure class="chart-card country-comparison-card">
-          <figcaption>
-            <h3>2. Eight Countries, One Shared Scale</h3>
-            <p>
-              Compare separate country panels using identical axes,
-              annual observations, and trailing 10-year averages.
-            </p>
-          </figcaption>
-
-          <div id="chart-countries" class="chart"></div>
-        </figure>
-
-        <figure class="chart-card">
-          <figcaption>
-            <h3>3. Temperature Change by Decade</h3>
-            <p>
-              Compare period means across countries.
-              The first and last periods are partial decades.
-            </p>
-          </figcaption>
-
-          <div id="chart-heatmap" class="chart"></div>
-        </figure>
-
-        <figure class="chart-card">
-          <figcaption>
-            <h3>4. Earlier and Recent Periods</h3>
-            <p>
-              Compare mean anomalies in 1961–1980 and 2005–2024.
-            </p>
-          </figcaption>
-
-          <div id="chart-periods" class="chart"></div>
-        </figure>
-
-        <figure class="chart-card">
-          <figcaption>
-            <h3>5. Do Countries Change Together?</h3>
-            <p>
-              Change the time period and compare correlations of
-              annual anomalies with correlations of year-to-year changes.
-            </p>
-          </figcaption>
-
-          <div id="chart-distribution" class="chart"></div>
-        </figure>
-
-        <figure class="chart-card">
-          <figcaption>
-            <h3>6. Warming Through Time</h3>
-            <p>
-              Play, pause, reset, or select a year to explore annual
-              anomalies and country rankings on a fixed scale.
-            </p>
-          </figcaption>
-
-          <div id="chart-rates" class="chart"></div>
-        </figure>
-      </div>
-    </section>
-
-    <section aria-labelledby="progress-heading">
-      <h2 id="progress-heading">What Have I Done So Far?</h2>
+      <h3>Different views for different questions</h3>
 
       <p>
-        I have developed a D3 prototype that loads and validates
-        temperature anomaly observations for eight selected countries
-        from 1961 to 2024.
-        The page includes six views covering an annual selected-country
-        mean, individual country trajectories, period averages,
-        correlations, and annual rankings.
-        I replaced overlapping country lines with separate panels that
-        share identical axes, making differences easier to compare.
-        I implemented a correlation matrix with time-period controls
-        and a choice between annual anomalies and year-to-year changes.
-        I also built a playable timeline with pause, reset, and year
-        selection controls, while keeping the temperature scale fixed.
-        The prototype is published through GitHub Pages and includes
-        explanatory text about the baseline, sample selection, and
-        interpretation of the statistics.
+        Lines show change over time. The heatmap provides a compact
+        comparison across countries and periods. Paired dots place
+        earlier and recent averages on one quantitative scale.
+        The correlation matrix summarizes pairwise relationships
+        without requiring many separate scatterplots.
+      </p>
+
+      <h3>Interactions with a specific purpose</h3>
+
+      <p>
+        The correlation controls allow readers to test how results
+        depend on the time window and the measure being compared.
+        Switching from annual anomalies to annual changes is central
+        to the question, rather than a decorative interaction.
+      </p>
+
+      <p>
+        The timeline supports both animation and manual year
+        selection. Pause and reset controls help readers inspect
+        particular years and return to the beginning. Keeping the
+        temperature scale fixed makes changes in bar length
+        comparable across years.
+      </p>
+
+      <h3>Color, labeling, and layout</h3>
+
+      <p>
+        A restrained purple palette organizes the page, while legends
+        explain the quantitative color encodings within charts.
+        Labels retain units and identify the historical baseline.
+        Full-width chart cards provide room for annotations and
+        avoid uneven gaps between charts with different heights.
+      </p>
+
+      <h3>Alternatives and tradeoffs</h3>
+
+      <p>
+        A map would emphasize geography, but make detailed comparison
+        of time series harder. A single multi-line chart would be
+        compact, but create overlap. Separate panels require more
+        scrolling, while preserving a clearer view of each record.
+        The six views therefore move from broad context to more
+        focused comparisons.
       </p>
     </section>
 
-    <section aria-labelledby="challenge-heading">
-      <h2 id="challenge-heading">
-        What Will Be the Most Challenging Part to Design, and Why?
-      </h2>
+    <section aria-labelledby="development-heading">
+      <h2 id="development-heading">Development and Challenges</h2>
 
       <p>
-        The most challenging part will be turning the six exploratory
-        views into a clear, connected explanation rather than a
-        collection of separate charts.
-        Readers need to understand the distinction between long-term
-        warming, annual variability, and correlation, because these
-        concepts answer different questions.
-        Correlations of annual anomaly levels can reflect shared time
-        trends, so the interface must explain why switching to
-        year-to-year changes can produce different results.
-        I plan to add a more guided narrative, targeted annotations,
-        and clearer connections between time selections across views.
-        I will also refine the animated comparison so that changing
-        rankings remain readable and do not distract from the magnitude
-        of the anomalies.
-        Finally, I need to balance these explanations with responsive
-        layouts and accessible controls so that the project remains
-        usable on smaller screens and without relying on animation.
+        This project extends the Project 3 Temperature Change
+        Explorer into a more focused comparison of long-term
+        patterns and annual variation. The implementation uses
+        D3, a static CSV file, and a webpage that can be hosted
+        through GitHub Pages.
+      </p>
+
+      <p>
+        The design evolved from overlapping country lines toward
+        separate panels with shared axes. The correlation matrix
+        adds a distinction between annual anomaly levels and
+        year-to-year changes, while the timeline provides a
+        year-by-year comparison.
+      </p>
+
+      <p>
+        A central design challenge is explaining that long-term
+        warming, annual variability, and correlation answer
+        different questions. The page addresses this through
+        a reading guide, chart captions, and methodological notes.
+        The views remain independently controlled; they are not
+        synchronized through a shared time selection.
       </p>
     </section>
 
     <section aria-labelledby="takeaway-heading">
-      <h2 id="takeaway-heading">An Emerging Takeaway</h2>
+      <h2 id="takeaway-heading">Main Takeaway</h2>
+
+      <p class="takeaway">
+        A shared long-term warming pattern does not mean
+        that countries experience identical annual changes.
+      </p>
 
       <p>
-        A shared long-term warming pattern does not mean that countries
-        experience identical annual changes. Comparing annual anomaly
-        levels with year-to-year differences helps separate these two
-        questions. The final project will develop this distinction
-        into a guided explanation.
+        The shared-scale country panels make differences in the
+        records visible. Switching between anomaly levels and
+        year-to-year changes lets readers investigate whether
+        apparent similarity depends on the question being asked.
+        The timeline adds another perspective by showing how
+        annual comparisons change over time.
+      </p>
+
+      <p>
+        Interpret each result in the context of its measure,
+        time window, and selected countries. No single average,
+        ranking, or correlation captures the entire record.
       </p>
     </section>
 
     <footer>
       <p>
-        Negar Ashktorab · DSC 209R · Final Project Initial Prototype
+        Negar Ashktorab · DSC 209R · Final Project
       </p>
 
       <p>
-        The visualizations describe observed temperature anomalies
-        and statistical associations; they do not establish the
+        Source:
+        <a href="https://climatedata.imf.org/">
+          IMF Climate Change Indicators
+        </a>,
+        using FAOSTAT data.
+      </p>
+
+      <p>
+        The visualizations describe temperature anomalies and
+        statistical associations. They do not establish the
         causes of country differences.
       </p>
 
       <p>
-        <a href="https://github.com/negar12101/portfolio">
-          Public GitHub Repository
+        <a
+          href="https://github.com/negar12101/portfolio/tree/main/FinalProject"
+        >
+          Project source code
         </a>
       </p>
     </footer>
