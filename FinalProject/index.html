@@ -50,6 +50,46 @@
       line-height: 1.8;
     }
 
+    #final-demo-link {
+      scroll-margin-top: 24px;
+    }
+
+    #final-demo-link .project-video-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    #final-demo-link .project-video-button {
+      display: inline-block;
+      padding: 14px 22px;
+      border: 2px solid #7541a6;
+      border-radius: 10px;
+      background: #7541a6;
+      color: #ffffff;
+      font-weight: 700;
+      line-height: 1.5;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    #final-demo-link .project-video-button:hover {
+      border-color: #60338b;
+      background: #60338b;
+      color: #ffffff;
+    }
+
+    #final-demo-link .project-video-button.secondary {
+      background: #ffffff;
+      color: #60338b;
+    }
+
+    #final-demo-link .project-video-button.secondary:hover {
+      background: #f1ebf7;
+      color: #60338b;
+    }
+
     @media print {
       .page-navigation {
         display: none;
@@ -81,12 +121,31 @@
         <a href="#dataset-heading">Data and methods</a>
         <a href="#design-heading">Design decisions</a>
         <a href="#takeaway-heading">Main takeaway</a>
+        <a href="#final-demo-link">Project videos</a>
         <a
           href="https://github.com/negar12101/portfolio/tree/main/FinalProject"
         >
           Source code
         </a>
       </nav>
+
+      <p class="author" style="margin-top: 18px;">
+        <a
+          href="https://youtu.be/DIi_4bRAJlM"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Final demo — 2 minutes
+        </a>
+        <span aria-hidden="true"> · </span>
+        <a
+          href="https://youtu.be/1YgZ_ShKHPA"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Extended demo — 3 minutes
+        </a>
+      </p>
     </header>
 
     <section aria-labelledby="overview-heading">
@@ -497,22 +556,39 @@
       </p>
     </section>
 
-    
-    <section id="final-demo-link" aria-labelledby="final-demo-title">
-      <h2 id="final-demo-title">Project Video Demo</h2>
+    <section
+      id="final-demo-link"
+      aria-labelledby="final-demo-title"
+    >
+      <h2 id="final-demo-title">Project Videos</h2>
+
       <p>
-        <a href="https://youtu.be/1YgZ_ShKHPA"
-           target="_blank"
-           rel="noopener noreferrer"
-           style="display:inline-block;padding:12px 20px;
-                  background:#7541a6;color:white;border-radius:10px;
-                  font-weight:700;text-decoration:underline;">
-          Watch Uneven Warming on YouTube
-        </a>
+        Watch the two-minute final demonstration or the
+        three-minute extended version.
       </p>
+
+      <div class="project-video-links">
+        <a
+          class="project-video-button"
+          href="https://youtu.be/DIi_4bRAJlM"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Watch Final Demo — 2 minutes
+        </a>
+
+        <a
+          class="project-video-button secondary"
+          href="https://youtu.be/1YgZ_ShKHPA"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Watch Extended Demo — 3 minutes
+        </a>
+      </div>
     </section>
 
-<footer>
+    <footer>
       <p>
         Negar Ashktorab · DSC 209R · Final Project
       </p>
